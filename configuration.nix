@@ -154,6 +154,7 @@ in {
 
   wsl.enable = true;
   wsl.defaultUser = "nixos";
+  wsl.usbip.enable = true;
 
   environment.sessionVariables = {
     DONT_PROMPT_WSL_INSTALL = "true";
