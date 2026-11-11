@@ -154,6 +154,7 @@ in {
 
   wsl.enable = true;
   wsl.defaultUser = "nixos";
+  # for attaching usb from windows
   wsl.usbip.enable = true;
 
   environment.sessionVariables = {
