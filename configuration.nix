@@ -159,6 +159,7 @@ in {
 
   environment.sessionVariables = {
     DONT_PROMPT_WSL_INSTALL = "true";
+    NIX_CONFIG_DIR = "$HOME/.dotfiles/nixos"; # Or override per host if needed
   };
 
   # This value determines the NixOS release from which the default
