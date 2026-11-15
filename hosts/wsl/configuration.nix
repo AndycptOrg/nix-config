@@ -19,7 +19,7 @@ in {
     # include NixOS-WSL modules
     inputs.nixos-wsl.nixosModules.default
     (import "${home-manager}/nixos")
-    ../../services/pihole.nix
+    ../../common.nix
   ];
 
   users.users = {
