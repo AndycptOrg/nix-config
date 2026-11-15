@@ -176,15 +176,7 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   networking.hostName = "NixOSBtw";
-  services.openssh = {
-    enable = true;
 
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-
-      PermitRootLogin = "no";
-    };
-  };
+  myModules.openssh.enable = true;
   myModules.pihole.enable = true;
 }
