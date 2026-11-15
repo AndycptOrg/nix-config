@@ -19,7 +19,7 @@
         specialArgs = {inherit inputs;};
         system = "x86_64-linux";
         modules = [
-          ./configuration.nix
+          ./hosts/wsl/configuration.nix
         ];
       };
     };

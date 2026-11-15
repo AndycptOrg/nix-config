@@ -16,7 +16,7 @@ set -e
 pushd "$NIX_CONFIG_DIR"
 
 # Edit your config
-$EDITOR configuration.nix
+$EDITOR flake.nix
 
 # Early return if no changes were detected (thanks @singiamtel!)
 if git diff --quiet '*.nix' '*.sh'; then
