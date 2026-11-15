@@ -9,4 +9,66 @@ in {
     ./services/pihole.nix
     ./services/openssh.nix
   ];
+  users.users = {
+    nixos = {
+      isNormalUser = true;
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJeWjj2ot1o/k0AlOv3cjH6VOIMyhLaeT7IYmUyMFoGZ"
+      ];
+    };
+  };
+
+  home-manager.users = {
+    nixos = {pkgs, ...}: {
+      home.packages = with pkgs; [
+        git
+        alejandra
+        (pkgs.writeShellApplication
+          {
+            name = "rebuild";
+            runtimeInputs = with pkgs; [
+              git
+              alejandra
+            ];
+            text = builtins.readFile ./rebuild.sh;
+          })
+      ];
+
+      programs.vim = {
+        enable = true;
+
+        defaultEditor = true;
+
+        settings = {
+          number = true;
+          relativenumber = true;
+        };
+        extraConfig = ''
+          set linebreak
+        '';
+      };
+
+      programs.git = {
+        enable = true;
+
+        ignores = [
+          "*.swp"
+        ];
+      };
+
+      programs.ssh.settings = {
+        enable = true;
+
+        # config file
+        matchBlocks = {
+        };
+      };
+
+      programs.bash.enable = true;
+
+      # The state version is required and should stay at the version you
+      # originally installed.
+      home.stateVersion = "26.05";
+    };
+  };
 }
