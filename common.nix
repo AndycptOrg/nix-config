@@ -18,6 +18,10 @@ in {
     };
   };
 
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+  };
   home-manager.users = {
     nixos = {pkgs, ...}: {
       home.packages = with pkgs; [
