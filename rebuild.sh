@@ -13,13 +13,13 @@
 set -e
 
 # cd to your config dir
-pushd ~/.dotfiles/nixos/
+pushd "$NIX_CONFIG_DIR"
 
 # Edit your config
 $EDITOR configuration.nix
 
 # Early return if no changes were detected (thanks @singiamtel!)
-if git diff --quiet '*.nix'; then
+if git diff --quiet '*.nix' '*.sh'; then
     echo "No changes detected, exiting."
     popd
     exit 0
