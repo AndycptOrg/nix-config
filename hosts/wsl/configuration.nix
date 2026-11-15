@@ -186,5 +186,5 @@ in {
       PermitRootLogin = "no";
     };
   };
-  # myModules.pihole.enable = true;
+  myModules.pihole.enable = true;
 }
