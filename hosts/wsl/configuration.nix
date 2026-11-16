@@ -22,10 +22,12 @@
     age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
 
     secrets.dev_password = {
+      # ensure correct load order
       neededForUsers = true;
     };
   };
 
+  # force nix to use passwords defined declaritivly
   users.mutableUsers = false;
   users.users = {
     dev = {
