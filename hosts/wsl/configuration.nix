@@ -26,6 +26,7 @@
     };
   };
 
+  users.mutableUsers = false;
   users.users = {
     dev = {
       isNormalUser = true;
