@@ -19,7 +19,7 @@ pushd "$NIX_CONFIG_DIR"
 $EDITOR flake.nix
 
 # Early return if no changes were detected (thanks @singiamtel!)
-if git diff --quiet '*.nix' '*.sh'; then
+if git diff --quiet '*.nix' '*.sh' '*.yaml'; then
     echo "No changes detected, exiting."
     popd
     exit 0
