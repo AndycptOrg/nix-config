@@ -1,0 +1,7 @@
+keys:
+  - &wsl age1xgze6cx2n43639n03h527w65me8xn8k5sg5er0nmr83m9z2c2clsx8fauc
+creation_rules:
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *wsl
