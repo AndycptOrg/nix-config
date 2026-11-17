@@ -30,7 +30,8 @@ alejandra . &>/dev/null \
   || ( alejandra . ; echo "formatting failed!" && exit 1)
 
 # Shows your changes
-git diff -U0 '*.nix'
+git add -A .
+git diff -U0 --staged
 
 echo "NixOS Rebuilding..."
 
@@ -46,8 +47,8 @@ fi
 # Get current generation metadata
 current=$(nixos-rebuild list-generations | grep "True" | xargs)
 
-# Commit all changes witih the generation metadata
-git commit -aem "$(printf "\n\nGeneration: %s" "$current")"
+# Commit changes witih the generation metadata
+git commit -em "$(printf "\n\nGeneration: %s" "$current")"
 
 
 # Back to where you were
