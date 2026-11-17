@@ -44,11 +44,13 @@ if ! sudo nixos-rebuild switch --flake .&>nixos-switch.log; then
     exit 1
 fi
 
+# Get hostname
+host=$(hostname)
 # Get current generation metadata
 current=$(nixos-rebuild list-generations | grep "True" | xargs)
 
 # Commit changes witih the generation metadata
-git commit -em "$(printf "\n\nGeneration: %s" "$current")"
+git commit -em "$(printf "[%s] \n\nGeneration: %s" "$host" "$current")"
 
 
 # Back to where you were

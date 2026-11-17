@@ -6,39 +6,58 @@ evaluation warning: dev profile: programs.vscode.package is set to a known VSCod
                     (e.g. ~/.vscode, "Code/User"). Use programs.vscodium instead so that
                     configuration is written to the fork's own paths.
 these 11 derivations will be built:
-  /nix/store/lkg5zym92j27i3c2x8igwk46ki12bh3f-rebuild.drv
-  /nix/store/166ci8n6vkj14h2n5381yhni823c24bf-home-manager-path.drv
-  /nix/store/1xmh3wwmiyn1pcjk4y78ig4pm3hwcqx9-user-environment.drv
-  /nix/store/xcxjjx62mwlp9h1ggb6miyxd4s4vngj9-hm_fontconfigconf.d10hmfonts.conf.drv
-  /nix/store/iccz269gjb83jls87p0fpah3lhfk341a-home-manager-files.drv
-  /nix/store/m3ycw22cr00629qa1c05970308k4ngjg-home-manager-generation.drv
-  /nix/store/2abnf5ldxwppik3xlxizw92iw4jax0r2-unit-home-manager-nixos.service.drv
-  /nix/store/nswlwg06vblcniqvdf3dzqybg0rj93p1-system-units.drv
-  /nix/store/4azrzllr4aklvzfw46w3lniq346vq2ja-etc.drv
-  /nix/store/mq9g9vw1613gkv4y1nbs0qxc9nf1krvr-activate.drv
-  /nix/store/pm8y4q3vrx8rf36fcbni48zgi8igf40c-nixos-system-NixOSBtw-26.05.20260807.ee48b14.drv
-building '/nix/store/lkg5zym92j27i3c2x8igwk46ki12bh3f-rebuild.drv'...
-building '/nix/store/166ci8n6vkj14h2n5381yhni823c24bf-home-manager-path.drv'...
-building '/nix/store/xcxjjx62mwlp9h1ggb6miyxd4s4vngj9-hm_fontconfigconf.d10hmfonts.conf.drv'...
-building '/nix/store/1xmh3wwmiyn1pcjk4y78ig4pm3hwcqx9-user-environment.drv'...
-building '/nix/store/iccz269gjb83jls87p0fpah3lhfk341a-home-manager-files.drv'...
-building '/nix/store/m3ycw22cr00629qa1c05970308k4ngjg-home-manager-generation.drv'...
-building '/nix/store/2abnf5ldxwppik3xlxizw92iw4jax0r2-unit-home-manager-nixos.service.drv'...
-building '/nix/store/nswlwg06vblcniqvdf3dzqybg0rj93p1-system-units.drv'...
-building '/nix/store/4azrzllr4aklvzfw46w3lniq346vq2ja-etc.drv'...
-building '/nix/store/mq9g9vw1613gkv4y1nbs0qxc9nf1krvr-activate.drv'...
-building '/nix/store/pm8y4q3vrx8rf36fcbni48zgi8igf40c-nixos-system-NixOSBtw-26.05.20260807.ee48b14.drv'...
-Checking switch inhibitors... done
-activating the configuration...
-sops-install-secrets: Imported /etc/ssh/ssh_host_rsa_key as GPG key with fingerprint 06ad3857a5ed088cb75977eb7628f146359a89df
-sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint age1xgze6cx2n43639n03h527w65me8xn8k5sg5er0nmr83m9z2c2clsx8fauc
-setting up /run/booted-system...
-setting up /bin...
-setting up /sbin...
-setting up /etc...
-setting up /sbin/init shim...
-reloading user units for nixos...
-restarting the following user units: nixos-activation.service
-restarting sysinit-reactivation.target
-restarting the following units: home-manager-nixos.service
-Done. The new configuration is /nix/store/0d23gag994gzxaan83a45kx08z724lyw-nixos-system-NixOSBtw-26.05.20260807.ee48b14
+  /nix/store/6knh110rzq9san1jmr1lfb8rvwqbh169-rebuild.drv
+  /nix/store/4b8a74qcihwv443glz2cvj60xh7lygc3-home-manager-path.drv
+  /nix/store/izim975xc5gn401c72yh1yr95dxad6ql-user-environment.drv
+  /nix/store/f0pa88wz2pf6gh4cm7hpakc7dbcnjhaf-hm_fontconfigconf.d10hmfonts.conf.drv
+  /nix/store/kfxywwq7wjrz2p1rcblnfwm3y1r3n66i-home-manager-files.drv
+  /nix/store/x4zrray6qzqsqg777r0gwp6490mwy9gp-home-manager-generation.drv
+  /nix/store/ngpbaqrg9qx647k6914bbzlaqfjzx08v-unit-home-manager-nixos.service.drv
+  /nix/store/saihmpqxl86aj4yajv5h5ll2fhb5ivl3-system-units.drv
+  /nix/store/1fqd22r0rjgqmm3krqybni87ipcxl9j4-etc.drv
+  /nix/store/g9x7pz6ga8lddm3jx9jkgqi5asa54vcd-activate.drv
+  /nix/store/0k7a713hdyfp3g8ldp0rqg55x6acfadn-nixos-system-NixOSBtw-26.05.20260807.ee48b14.drv
+building '/nix/store/6knh110rzq9san1jmr1lfb8rvwqbh169-rebuild.drv'...
+error: Cannot build '/nix/store/6knh110rzq9san1jmr1lfb8rvwqbh169-rebuild.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/nfsgbix5dnczwsy2p5162svnmvii30dk-rebuild
+       Last 15 log lines:
+       >
+       > In /nix/store/nfsgbix5dnczwsy2p5162svnmvii30dk-rebuild/bin/rebuild line 55:
+       > host = $(hostname)
+       >      ^-- SC2283 (error): Remove spaces around = to assign (or use [ ] to compare, or quote '=' if literal).
+       >        ^---------^ SC2046 (warning): Quote this to prevent word splitting.
+       >
+       >
+       > In /nix/store/nfsgbix5dnczwsy2p5162svnmvii30dk-rebuild/bin/rebuild line 60:
+       > git commit -em "$(printf "[%s] \n\nGeneration: %s" "$host" "$current")"
+       >                                                     ^---^ SC2154 (warning): host is referenced but not assigned.
+       >
+       > For more information:
+       >   https://www.shellcheck.net/wiki/SC2283 -- Remove spaces around = to assign ...
+       >   https://www.shellcheck.net/wiki/SC2046 -- Quote this to prevent word splitt...
+       >   https://www.shellcheck.net/wiki/SC2154 -- host is referenced but not assign...
+       For full logs, run:
+         nix log /nix/store/6knh110rzq9san1jmr1lfb8rvwqbh169-rebuild.drv
+error: Cannot build '/nix/store/4b8a74qcihwv443glz2cvj60xh7lygc3-home-manager-path.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/42srhyz8c3w1949vbgb6mbh8zhrv0s3a-home-manager-path
+error: Cannot build '/nix/store/x4zrray6qzqsqg777r0gwp6490mwy9gp-home-manager-generation.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/8rjyr4gibmnpj0iawd8iykxnrz4w3mas-home-manager-generation
+error: Cannot build '/nix/store/izim975xc5gn401c72yh1yr95dxad6ql-user-environment.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/6775dslndm2q989qqr3axbih3jqxra2p-user-environment
+error: Cannot build '/nix/store/1fqd22r0rjgqmm3krqybni87ipcxl9j4-etc.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/y51687d6jq8pwz394jww9ys4pig8r4bl-etc
+error: Cannot build '/nix/store/0k7a713hdyfp3g8ldp0rqg55x6acfadn-nixos-system-NixOSBtw-26.05.20260807.ee48b14.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/pvgv27x3jgancnkjrr0p1vz1nxkfcl22-nixos-system-NixOSBtw-26.05.20260807.ee48b14
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."NixOSBtw".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
