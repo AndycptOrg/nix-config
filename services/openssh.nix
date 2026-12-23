@@ -18,6 +18,9 @@ in {
         KbdInteractiveAuthentication = false;
 
         PermitRootLogin = "no";
+        PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+
+        PerSourcePenaltyExemptList = "192.168.0.0/24";
       };
     };
   };
