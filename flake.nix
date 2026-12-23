@@ -31,6 +31,13 @@
           ./hosts/wsl/configuration.nix
         ];
       };
+      TrueNixos = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/b_metal/configuration.nix
+        ];
+      };
     };
   };
 }

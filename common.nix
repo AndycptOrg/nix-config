@@ -13,7 +13,12 @@ in {
     nixos = {
       isNormalUser = true;
       openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAV1vzMUUgj4mUMo+rsdRrVQ/t8Ck9mul73A6xO/Kvdh"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJeWjj2ot1o/k0AlOv3cjH6VOIMyhLaeT7IYmUyMFoGZ"
+      ];
+      extraGroups = [
+        "networkmanager"
+        "wheel" # Enable ‘sudo’ for the user.
       ];
     };
   };
