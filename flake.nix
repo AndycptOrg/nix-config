@@ -8,11 +8,16 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/6480d7d8533b88c78cc6dcda395ab89cd546e450";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
     sops-nix,
+    home-manager,
     ...
   } @ inputs: {
     templates = {
@@ -28,6 +33,7 @@
         system = "x86_64-linux";
         modules = [
           sops-nix.nixosModules.sops
+          home-manager.nixosModules.default
           ./hosts/wsl/configuration.nix
         ];
       };
