@@ -41,6 +41,7 @@
         specialArgs = {inherit inputs;};
         system = "x86_64-linux";
         modules = [
+          home-manager.nixosModules.default
           ./hosts/b_metal/configuration.nix
         ];
       };
