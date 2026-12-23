@@ -1,8 +1,4 @@
-{
-  config,
-  home-manager,
-  ...
-}: {
+{home-manager, ...}: {
   imports = [
     ./services/pihole.nix
     ./services/openssh.nix
