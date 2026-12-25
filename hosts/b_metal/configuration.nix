@@ -55,7 +55,7 @@
 
 
   environment.sessionVariables = {
-    NIX_CONFIG_DIR = "$HOME/.dotfiles/nixos"; # Or override per host if needed
+    NIX_CONFIG_DIR = "$HOME/.dotfiles/work"; # Or override per host if needed
   };
 
   # Configure network connections interactively with nmcli or nmtui.
