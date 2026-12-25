@@ -128,6 +128,9 @@
     package = pkgs.ollama-cpu;
   };
 
+  nixpkgs.config.allowUnfree = true;
+  myModules.open-webui.enable = true;
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # Open ports in the firewall.

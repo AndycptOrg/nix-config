@@ -3,6 +3,7 @@
     ./services/pihole.nix
     ./services/ollama.nix
     ./services/openssh.nix
+    ./services/openwebui.nix
   ];
   users.users = {
     nixos = {
