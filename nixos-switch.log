@@ -1,26 +1,55 @@
 warning: Git tree '/home/nixos/.dotfiles/work' is dirty
-error:
-       … while calling the 'seq' builtin
-         at «github:NixOS/nixpkgs/ee48b147c18c7de1e6ec97dc74792be42724bed1?narHash=sha256-ZuvZfVW2tB5tXYEcpcfhVXB3N4OhdZLOqOviy4OD4b4%3D»/lib/modules.nix:402:18:
-          401|         options = checked options;
-          402|         config = checked (removeAttrs config [ "_module" ]);
-             |                  ^
-          403|         _module = checked (config._module);
-
-       … while calling the 'throw' builtin
-         at «github:NixOS/nixpkgs/ee48b147c18c7de1e6ec97dc74792be42724bed1?narHash=sha256-ZuvZfVW2tB5tXYEcpcfhVXB3N4OhdZLOqOviy4OD4b4%3D»/lib/modules.nix:374:13:
-          373|           else
-          374|             throw baseMsg
-             |             ^
-          375|         else
-
-       error: The option `services.ollama.modelsDir' does not exist. Definition values:
-       - In `/nix/store/by8gyp5p12d2cc0mwm28nx48haq7s8vf-source/services/ollama.nix':
-           {
-             _type = "if";
-             condition = true;
-             content = "/var/lib/ollama/models";
-           }
-
-       Did you mean `services.ollama.models', `services.ollama.home' or `services.ollama.host'?
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."TrueNixos".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.
+building the system configuration...
+warning: Git tree '/home/nixos/.dotfiles/work' is dirty
+these 14 derivations will be built:
+  /nix/store/0giw7vdv6zdv8c107igxhsqmr9f9llia-unit-ollama.service.drv
+  /nix/store/shb28igkahzb1f57ixw0f5q7kchmc6g2-system-path.drv
+  /nix/store/7qz4b6zmzzp9ki25hxnl7vh96aydysy2-dbus-1.drv
+  /nix/store/p7ngxgcz7pm1a6c4ankyrxwpjjny7nwf-X-Restart-Triggers-dbus-broker.drv
+  /nix/store/ngpfaaxwr2w9c20gvq5wmkim7klwacpz-unit-dbus-broker.service.drv
+  /nix/store/d1xg3y2nn12s4gq31c89a08v7a6shsxb-user-units.drv
+  /nix/store/140lvqgs53b4rhglwi6cfn07qjr6amqj-unit-accounts-daemon.service.drv
+  /nix/store/c9fza0bnibahw3d7kigfxykzd18jbaa8-unit-dbus-broker.service.drv
+  /nix/store/jvbhj1ypbcw479az3c48xlyaziy58zqb-X-Restart-Triggers-polkit.drv
+  /nix/store/gy0c1jshg3lcxf2aa8sbbl7baln5vggc-unit-polkit.service.drv
+  /nix/store/zqcy3631rqxb8nka1xldw999dk7zyypm-system-units.drv
+  /nix/store/gqiz05ly62nawhy9nrrf9adgh9xribpq-etc.drv
+  /nix/store/19n4hkk1alp0as67lwz379mnv3xa0jsj-activate.drv
+  /nix/store/0rqb64wmycmadimjp2cjbq46qazcg2xq-nixos-system-TrueNixos-26.05.20260807.ee48b14.drv
+this path will be fetched (34.0 MiB download, 101.2 MiB unpacked):
+  /nix/store/n4xbb6rg7lal32x7v2nv8l4d6xddc8vi-ollama-0.32.3
+copying path '/nix/store/n4xbb6rg7lal32x7v2nv8l4d6xddc8vi-ollama-0.32.3' from 'https://cache.nixos.org'...
+building '/nix/store/shb28igkahzb1f57ixw0f5q7kchmc6g2-system-path.drv'...
+building '/nix/store/0giw7vdv6zdv8c107igxhsqmr9f9llia-unit-ollama.service.drv'...
+building '/nix/store/jvbhj1ypbcw479az3c48xlyaziy58zqb-X-Restart-Triggers-polkit.drv'...
+building '/nix/store/7qz4b6zmzzp9ki25hxnl7vh96aydysy2-dbus-1.drv'...
+building '/nix/store/140lvqgs53b4rhglwi6cfn07qjr6amqj-unit-accounts-daemon.service.drv'...
+building '/nix/store/p7ngxgcz7pm1a6c4ankyrxwpjjny7nwf-X-Restart-Triggers-dbus-broker.drv'...
+building '/nix/store/gy0c1jshg3lcxf2aa8sbbl7baln5vggc-unit-polkit.service.drv'...
+building '/nix/store/c9fza0bnibahw3d7kigfxykzd18jbaa8-unit-dbus-broker.service.drv'...
+building '/nix/store/ngpfaaxwr2w9c20gvq5wmkim7klwacpz-unit-dbus-broker.service.drv'...
+building '/nix/store/zqcy3631rqxb8nka1xldw999dk7zyypm-system-units.drv'...
+building '/nix/store/d1xg3y2nn12s4gq31c89a08v7a6shsxb-user-units.drv'...
+building '/nix/store/gqiz05ly62nawhy9nrrf9adgh9xribpq-etc.drv'...
+building '/nix/store/19n4hkk1alp0as67lwz379mnv3xa0jsj-activate.drv'...
+building '/nix/store/0rqb64wmycmadimjp2cjbq46qazcg2xq-nixos-system-TrueNixos-26.05.20260807.ee48b14.drv'...
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+lsblk: /dev/mapper/no*[0-9]: No such file or directory
+lsblk: /dev/mapper/raid*[0-9]: No such file or directory
+lsblk: /dev/mapper/disks*[0-9]: No such file or directory
+Found Windows 10 on /dev/sda2
+stopping the following units: accounts-daemon.service
+activating the configuration...
+setting up /etc...
+reloading user units for nixos...
+reloading the following user units: dbus-broker.service
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+restarting the following units: polkit.service
+starting the following units: accounts-daemon.service
+the following new units were started: NetworkManager-dispatcher.service, ollama.service
+Done. The new configuration is /nix/store/211d3rzs90a70jm79calqkyczg4ldynk-nixos-system-TrueNixos-26.05.20260807.ee48b14

@@ -44,6 +44,9 @@ if ! sudo nixos-rebuild switch --flake .&>nixos-switch.log; then
     exit 1
 fi
 
+# Update git with logs of current run
+git add nixos-switch.log
+
 # Get hostname
 host=$(hostname)
 # Get current generation metadata
