@@ -53,6 +53,11 @@
 
   networking.hostName = "TrueNixos"; # Define your hostname.
 
+
+  environment.sessionVariables = {
+    NIX_CONFIG_DIR = "$HOME/.dotfiles/nixos"; # Or override per host if needed
+  };
+
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
@@ -95,24 +100,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  # users.users.nixos = {
-  #   isNormalUser = true;
-  #   description = "The User";
-  #   openssh.authorizedKeys.keys = [
-  #     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJeWjj2ot1o/k0AlOv3cjH6VOIMyhLaeT7IYmUyMFoGZ"
-  #     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAV1vzMUUgj4mUMo+rsdRrVQ/t8Ck9mul73A6xO/Kvdh"
-  #   ];
-  #   extraGroups = [
-  #     "networkmanager"
-  #     "wheel" # Enable ‘sudo’ for the user.
-  #   ];
-  #   packages = with pkgs; [
-  #     tree
-  #     vim
-  #   ];
-  # };
 
   # programs.firefox.enable = true;
 
