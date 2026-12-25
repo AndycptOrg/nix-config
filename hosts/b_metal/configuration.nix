@@ -129,7 +129,10 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-  myModules.open-webui.enable = true;
+  myModules.open-webui = {
+    enable = true;
+    host = "192.168.0.178";
+  };
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
