@@ -129,6 +129,7 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+  networking.firewall.allowedTCPPorts = [8080];
   myModules.open-webui = {
     enable = true;
     host = "192.168.0.178";
