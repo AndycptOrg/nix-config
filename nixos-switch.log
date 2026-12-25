@@ -1,6 +1,7 @@
 warning: Git tree '/home/nixos/.dotfiles/work' is dirty
 building the system configuration...
 warning: Git tree '/home/nixos/.dotfiles/work' is dirty
+evaluation warning: The option `services.xserver.libinput.enable' defined in `/nix/store/zygwsr17ivpw36fr5f3jz1a88a43jrsg-source/hosts/b_metal/configuration.nix' has been renamed to `services.libinput.enable'.
 Checking switch inhibitors... done
 updating GRUB 2 menu...
 Warning: os-prober will be executed to detect other bootable partitions.
