@@ -125,12 +125,13 @@
 
   myModules.ollama = {
     enable = true;
-    package = pkgs.ollama-cpu; # vulkan;
-    # environment = {
-    #   OLLAMA_VULKAN = "1";
-    #   OLLAMA_IGPU_ENABLE = "1";
-    #   OLLAMA_INTEL_GPU = "1";
-    # };
+    package = pkgs.ollama-vulkan;
+    environment = {
+      OLLAMA_VULKAN = "1";
+      OLLAMA_IGPU_ENABLE = "1";
+      OLLAMA_INTEL_GPU = "1";
+      GGML_VK_DISABLE_INTEGER_DOT_PRODUCT = "1";
+    };
   };
 
   nixpkgs.config.allowUnfree = true;
