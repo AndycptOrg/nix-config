@@ -53,7 +53,6 @@
 
   networking.hostName = "TrueNixos"; # Define your hostname.
 
-
   environment.sessionVariables = {
     NIX_CONFIG_DIR = "$HOME/.dotfiles/work"; # Or override per host if needed
   };
@@ -123,6 +122,11 @@
 
   # Enable the OpenSSH daemon.
   myModules.openssh.enable = true;
+
+  myModules.ollama = {
+    enable = true;
+    package = pkgs.ollama-cpu;
+  };
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 

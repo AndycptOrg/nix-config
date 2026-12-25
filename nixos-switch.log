@@ -1,20 +1,26 @@
-warning: Git tree '/home/nixos/.dotfiles/nixos' is dirty
-building the system configuration...
-warning: Git tree '/home/nixos/.dotfiles/nixos' is dirty
-evaluation warning: dev profile: programs.vscode.package is set to a known VSCode fork (pname: "vscodium"),
-                    but programs.vscode now always writes to Visual Studio Code's paths
-                    (e.g. ~/.vscode, "Code/User"). Use programs.vscodium instead so that
-                    configuration is written to the fork's own paths.
-Checking switch inhibitors... done
-activating the configuration...
-sops-install-secrets: Imported /etc/ssh/ssh_host_rsa_key as GPG key with fingerprint 06ad3857a5ed088cb75977eb7628f146359a89df
-sops-install-secrets: Imported /etc/ssh/ssh_host_ed25519_key as age key with fingerprint age1xgze6cx2n43639n03h527w65me8xn8k5sg5er0nmr83m9z2c2clsx8fauc
-setting up /run/booted-system...
-setting up /bin...
-setting up /sbin...
-setting up /etc...
-setting up /sbin/init shim...
-reloading user units for nixos...
-restarting the following user units: nixos-activation.service
-restarting sysinit-reactivation.target
-Done. The new configuration is /nix/store/w6dmpql5c7ql9srkccqyncyjihml8c50-nixos-system-NixOSBtw-26.05.20260807.ee48b14
+warning: Git tree '/home/nixos/.dotfiles/work' is dirty
+error:
+       … while calling the 'seq' builtin
+         at «github:NixOS/nixpkgs/ee48b147c18c7de1e6ec97dc74792be42724bed1?narHash=sha256-ZuvZfVW2tB5tXYEcpcfhVXB3N4OhdZLOqOviy4OD4b4%3D»/lib/modules.nix:402:18:
+          401|         options = checked options;
+          402|         config = checked (removeAttrs config [ "_module" ]);
+             |                  ^
+          403|         _module = checked (config._module);
+
+       … while calling the 'throw' builtin
+         at «github:NixOS/nixpkgs/ee48b147c18c7de1e6ec97dc74792be42724bed1?narHash=sha256-ZuvZfVW2tB5tXYEcpcfhVXB3N4OhdZLOqOviy4OD4b4%3D»/lib/modules.nix:374:13:
+          373|           else
+          374|             throw baseMsg
+             |             ^
+          375|         else
+
+       error: The option `services.ollama.modelsDir' does not exist. Definition values:
+       - In `/nix/store/by8gyp5p12d2cc0mwm28nx48haq7s8vf-source/services/ollama.nix':
+           {
+             _type = "if";
+             condition = true;
+             content = "/var/lib/ollama/models";
+           }
+
+       Did you mean `services.ollama.models', `services.ollama.home' or `services.ollama.host'?
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."TrueNixos".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.

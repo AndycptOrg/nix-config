@@ -1,6 +1,7 @@
 {home-manager, ...}: {
   imports = [
     ./services/pihole.nix
+    ./services/ollama.nix
     ./services/openssh.nix
   ];
   users.users = {
