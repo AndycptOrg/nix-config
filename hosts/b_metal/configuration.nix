@@ -38,6 +38,8 @@
 
   boot.kernelParams = [
     "consoleblank=300"
+    # set audit to run earlier in boot
+    "audit=1"
   ];
 
   services.logind.settings.Login = {
@@ -134,6 +136,44 @@
   myModules.open-webui = {
     enable = true;
     host = "192.168.0.178";
+  };
+
+  # kernel hardening (https://www.reddit.com/r/NixOS/comments/1upz374/nixos_kernel_hardening_auditd_setup_where_root/)
+  # defined above
+  # boot.kernelParams = ["audit=1"];
+  boot.kernel.sysctl = {
+    "kernel.kptr_restrict" = 1; # hide kernel pointers from exploits
+    "kernel.yama.ptrace_scope" = 1; # restrict process tracing
+    "kernel.unprivileged_bpf_disabled" = 1; # block unprivileged BPF
+  };
+
+  security.auditd = {
+    enable = true;
+    settings = {
+      max_log_file = 32; # MiB
+      num_logs = 8;
+      max_log_file_action = "rotate";
+      # Keep space_left higher than admin_space_left (enforced by module assertion)
+      space_left = "10%";
+      admin_space_left = "2%";
+    };
+  };
+
+  security.audit = {
+    enable = "lock"; # reboot (actual shutdown and startup) to change
+    rules = [
+      # only log access denied events from real users (uid >= 1000)
+      "-a always,exit -F arch=b64 -S open,openat -F exit=-EACCES -F auid>=1000 -F auid!=4294967295 -k access_denied"
+      "-a always,exit -F arch=b64 -S open,openat -F exit=-EPERM -F auid>=1000 -F auid!=4294967295 -k access_denied"
+      # watch critical config files
+      "-w /etc/sudoers -p wa -k sudoers_changes"
+      "-w /etc/ssh/sshd_config -p wa -k sshd_config"
+      "-w /etc/passwd -p wa -k identity"
+      "-w /etc/shadow -p wa -k identity"
+      # watch your nixos config (adjust path for your setup)
+      "-w /home/nixos/.dotfiles/work/ -p wa -k nixos_config"
+    ];
+    backlogLimit = 8192; # prevent log drops under heavy syscall bursts
   };
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
