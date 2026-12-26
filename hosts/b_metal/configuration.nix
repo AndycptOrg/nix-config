@@ -139,6 +139,10 @@
   };
 
   # kernel hardening (https://www.reddit.com/r/NixOS/comments/1upz374/nixos_kernel_hardening_auditd_setup_where_root/)
+  # Further steps:
+  # https://madaidans-insecurities.github.io/guides/linux-hardening.html
+  # https://sidhion.com/blog/nixos_server_issues/
+
   # defined above
   # boot.kernelParams = ["audit=1"];
   boot.kernel.sysctl = {
