@@ -1,7 +1,7 @@
 warning: Git tree '/home/nixos/.dotfiles/work' is dirty
 building the system configuration...
 warning: Git tree '/home/nixos/.dotfiles/work' is dirty
-evaluation warning: The option `services.xserver.libinput.enable' defined in `/nix/store/zygwsr17ivpw36fr5f3jz1a88a43jrsg-source/hosts/b_metal/configuration.nix' has been renamed to `services.libinput.enable'.
+evaluation warning: The option `services.xserver.libinput.enable' defined in `/nix/store/9b74i0564zb9hjkn1kv5npv71n2na0qw-source/hosts/b_metal/configuration.nix' has been renamed to `services.libinput.enable'.
 Checking switch inhibitors... done
 updating GRUB 2 menu...
 Warning: os-prober will be executed to detect other bootable partitions.
@@ -10,10 +10,15 @@ lsblk: /dev/mapper/no*[0-9]: No such file or directory
 lsblk: /dev/mapper/raid*[0-9]: No such file or directory
 lsblk: /dev/mapper/disks*[0-9]: No such file or directory
 Found Windows 10 on /dev/sda2
+stopping the following units: accounts-daemon.service, ollama.service
 activating the configuration...
 setting up /etc...
 reloading user units for nixos...
+reloading the following user units: dbus-broker.service
 restarting the following user units: nixos-activation.service
 restarting sysinit-reactivation.target
-the following new units were started: NetworkManager-dispatcher.service
-Done. The new configuration is /nix/store/2d48xgglaacjzw50rlfngqjk8q3pjndb-nixos-system-TrueNixos-26.05.20260807.ee48b14
+reloading the following units: dbus-broker.service
+restarting the following units: polkit.service
+starting the following units: accounts-daemon.service, ollama.service
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/bya8m3j8gqhac21lah3d158l6did6yyk-nixos-system-TrueNixos-26.05.20260807.ee48b14
