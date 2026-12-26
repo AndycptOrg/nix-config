@@ -132,8 +132,18 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-  networking.firewall.allowedTCPPorts = [8080];
+  networking.firewall.allowedTCPPorts = [
+    # open-webui
+    8080
+    # immich
+    2283
+  ];
   myModules.open-webui = {
+    enable = true;
+    host = "192.168.0.178";
+  };
+
+  myModules.immich = {
     enable = true;
     host = "192.168.0.178";
   };

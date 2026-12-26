@@ -1,5 +1,6 @@
 {home-manager, ...}: {
   imports = [
+    ./services/immich.nix
     ./services/pihole.nix
     ./services/ollama.nix
     ./services/openssh.nix
