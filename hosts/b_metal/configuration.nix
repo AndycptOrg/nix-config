@@ -7,7 +7,9 @@
   pkgs,
   inputs,
   ...
-}: {
+}: let
+  host = "10.23.2.25";
+in {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -140,12 +142,12 @@
   ];
   myModules.open-webui = {
     enable = true;
-    host = "192.168.0.178";
+    host = host;
   };
 
   myModules.immich = {
     enable = true;
-    host = "192.168.0.178";
+    host = host;
   };
 
   # kernel hardening (https://www.reddit.com/r/NixOS/comments/1upz374/nixos_kernel_hardening_auditd_setup_where_root/)
