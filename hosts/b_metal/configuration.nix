@@ -48,12 +48,12 @@ in {
     HandleLidSwitch = "ignore";
   };
 
-  # systemd.targets = {
-  #   sleep.enable = false;
-  #   suspend.enable = false;
-  #   hibernate.enable = false;
-  #   hybrid-sleep.enable = false;
-  # };
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+  };
 
   networking.hostName = "TrueNixos"; # Define your hostname.
 
